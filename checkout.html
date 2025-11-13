@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PAY‑OUT • Checkout</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div class="name">PAY‑OUT</div>
+    </div>
+    <div class="row">
+      <span class="badge" id="dealer-badge">Dealer: DEMO‑MOTORS • Accepts PAY‑OUT</span>
+      <div class="timer" id="timer">Hold: 20:00</div>
+    </div>
+  </header>
+
+  <div class="checkout-wrap">
+    <div class="checkout-main">
+      <aside class="progress">
+        <h3>Purchase process</h3>
+        <div class="step-list" id="step-list">
+          <div class="step-item active" data-step="1"><div class="left"><div class="step-index">1</div><div>Personal details</div></div><div class="kicker">~3 min</div></div>
+          <div class="step-item" data-step="2"><div class="left"><div class="step-index">2</div><div>Trade‑in</div></div><div class="kicker">~2 min</div></div>
+          <div class="step-item" data-step="3"><div class="left"><div class="step-index">3</div><div>Cash or finance</div></div><div class="kicker">~2 min</div></div>
+          <div class="step-item" data-step="4"><div class="left"><div class="step-index">4</div><div>Delivery options</div></div><div class="kicker">~1 min</div></div>
+          <div class="step-item" data-step="5"><div class="left"><div class="step-index">5</div><div>Driver’s license</div></div><div class="kicker">~1 min</div></div>
+          <div class="step-item" data-step="6"><div class="left"><div class="step-index">6</div><div>Review & pay</div></div><div class="kicker">~2 min</div></div>
+        </div>
+      </aside>
+
+      <section class="checkout-card">
+        <div class="head">
+          <h2 class="checkout-title">Checkout for <span id="veh-title">Your vehicle</span></h2>
+          <div class="badge" id="veh-price">$—</div>
+        </div>
+
+        <div class="accordion" id="accordion">
+          <!-- Step 1 -->
+          <details open id="s1">
+            <summary>1) Personal details</summary>
+            <div class="panel">
+              <div class="row">
+                <div class="field"><label>First name <small class="req">*</small></label><input id="firstName" placeholder="Jane" required></div>
+                <div class="field"><label>Last name <small class="req">*</small></label><input id="lastName" placeholder="Doe" required></div>
+              </div>
+              <div class="row">
+                <div class="field"><label>Mobile number <small class="req">*</small></label><input id="phone" placeholder="(555) 555‑0123" inputmode="tel" required></div>
+                <div class="field"><label>Email <small class="req">*</small></label><input id="email" placeholder="you@example.com" inputmode="email" required></div>
+              </div>
+              <div class="field"><label>Home address <small class="req">*</small></label><input id="addr1" placeholder="123 Main St" required></div>
+              <div class="row">
+                <div class="field"><label>City <small class="req">*</small></label><input id="city" placeholder="Austin" required></div>
+                <div class="field"><label>State <small class="req">*</small></label>
+                  <select id="state">
+                    <option value="">State</option>
+                    <option>NY</option><option>CA</option><option>TX</option><option>AZ</option><option>FL</option><option>WA</option><option>IL</option>
+                  </select>
+                </div>
+                <div class="field"><label>ZIP <small class="req">*</small></label><input id="zip" placeholder="00000" inputmode="numeric" required></div>
+              </div>
+              <div class="row">
+                <div class="field"><label>Military status</label>
+                  <div class="radio-row">
+                    <label class="radio"><input type="radio" name="mil" value="None" checked> None</label>
+                    <label class="radio"><input type="radio" name="mil" value="Active"> Active</label>
+                    <label class="radio"><input type="radio" name="mil" value="Veteran"> Veteran</label>
+                  </div>
+                </div>
+                <div class="field"><label>Homeownership</label>
+                  <div class="radio-row">
+                    <label class="radio"><input type="radio" name="home" value="Own" checked> Own</label>
+                    <label class="radio"><input type="radio" name="home" value="Rent"> Rent</label>
+                  </div>
+                </div>
+              </div>
+              <div class="sticky-continue">
+                <button class="next" data-next="2">Save & continue</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 2 -->
+          <details id="s2">
+            <summary>2) Trade‑in</summary>
+            <div class="panel">
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="trade" value="none" checked> I don't have a trade‑in</label>
+                <label class="radio"><input type="radio" name="trade" value="have"> I have a vehicle to trade</label>
+              </div>
+              <div id="trade-form" style="display:none">
+                <div class="row">
+                  <div class="field"><label>Trade‑in VIN</label><input id="tvin" placeholder="17‑char VIN"></div>
+                  <div class="field"><label>Mileage</label><input id="tmiles" placeholder="45,000"></div>
+                </div>
+                <button class="ghost" id="trade-est">Get instant estimate</button>
+                <div id="trade-estimate" class="summary" style="display:none"></div>
+              </div>
+              <div class="sticky-continue">
+                <button class="next" data-next="3">Save & continue</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 3 -->
+          <details id="s3">
+            <summary>3) Cash or finance</summary>
+            <div class="panel">
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="pay" value="finance" checked> Finance via seller’s lenders</label>
+                <label class="radio"><input type="radio" name="pay" value="cash"> Pay with cash</label>
+                <label class="radio"><input type="radio" name="pay" value="preapproved"> I'm pre‑approved elsewhere</label>
+              </div>
+              <div id="finance-box" class="summary">
+                <div class="line"><strong>Status</strong><span id="prequal-status">Soft‑pull pre‑qual (simulated)</span></div>
+                <div class="line"><span>Est. APR</span><span id="apr">~6.9%–12.9%</span></div>
+                <div class="line"><span>Down payment</span><span><input id="down" value="2000" style="width:120px"> USD</span></div>
+                <div class="line"><span>Monthly est.</span><span id="monthly">$—/mo</span></div>
+                <div class="kicker">For demo only; no real credit checks.</div>
+                <div class="actions">
+                  <button class="ghost" id="run-prequal">Run simulated pre‑qual</button>
+                </div>
+              </div>
+              <div id="cash-box" class="summary" style="display:none">
+                <div class="line"><strong>Pay by bank</strong><span>ACH or RTP</span></div>
+                <div class="line"><span>Deposit today</span><span>$500</span></div>
+                <div class="kicker">We’ll send instant bank instructions in the next step.</div>
+              </div>
+              <div id="pre-box" class="summary" style="display:none">
+                <div class="field"><label>Upload pre‑approval letter (PDF or image)</label>
+                  <input type="file" id="preletter" accept="image/*,.pdf">
+                </div>
+              </div>
+              <div class="sticky-continue">
+                <button class="next" data-next="4">Save & continue</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 4 -->
+          <details id="s4">
+            <summary>4) Delivery options</summary>
+            <div class="panel">
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="deliv" value="pickup" checked> Pick up</label>
+                <label class="radio"><input type="radio" name="deliv" value="home"> Home delivery</label>
+              </div>
+              <div id="deliv-home" style="display:none">
+                <div class="field"><label>Delivery address</label><input id="daddr" placeholder="Same as home — edit if needed"></div>
+              </div>
+              <div class="sticky-continue">
+                <button class="next" data-next="5">Save & continue</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 5 -->
+          <details id="s5">
+            <summary>5) Driver’s license</summary>
+            <div class="panel">
+              <div class="field"><label>Upload your license</label><input type="file" id="dl" accept="image/*,.pdf"></div>
+              <div class="kicker">Used to verify identity and registration details. Demo only.</div>
+              <div class="sticky-continue">
+                <button class="next" data-next="6">Save & continue</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 6 -->
+          <details id="s6">
+            <summary>6) Review & pay</summary>
+            <div class="panel">
+              <div class="summary">
+                <div class="line"><strong>Vehicle</strong><span id="sum-veh">—</span></div>
+                <div class="line"><span>Price</span><span id="sum-price">$—</span></div>
+                <div class="line"><span>Trade‑in</span><span id="sum-trade">$0</span></div>
+                <div class="line"><span>Taxes & fees</span><span id="sum-taxes">$1,250 (demo)</span></div>
+                <div class="line"><strong>Total due</strong><strong id="sum-total">$—</strong></div>
+              </div>
+
+              <h3>Pay your deposit</h3>
+              <div class="radio-row">
+                <label class="radio"><input type="radio" name="dep" value="ach" checked> ACH</label>
+                <label class="radio"><input type="radio" name="dep" value="card"> Card</label>
+                <label class="radio"><input type="radio" name="dep" value="rtp"> RTP (instant)</label>
+              </div>
+              <div class="actions">
+                <button class="next" id="pay-deposit">Simulate deposit</button>
+                <button class="ghost" id="export-json">Export application JSON</button>
+                <button class="ghost" id="close-checkout">Close</button>
+              </div>
+              <p class="kicker">For demo: clicking “Simulate deposit” will show an instant confirmation and mark the deal as funded with RTP (or pending ACH).</p>
+              <div id="pay-status" class="notice" style="margin-top:10px;display:none"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

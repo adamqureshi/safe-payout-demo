@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dealer site — PAY‑OUT button embed</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">D</div>
+      <div class="name">Demo Dealer</div>
+    </div>
+    <span class="badge">This dealer accepts PAY‑OUT</span>
+  </header>
+
+  <main class="container vdp">
+    <div class="vdp-grid">
+      <div class="card"><img src="assets/car-placeholder.svg" alt=""></div>
+      <div class="card">
+        <div class="body">
+          <h1 class="title">2022 Anycar Touring</h1>
+          <div class="price">$32,490</div>
+          <div class="specs">
+            <div class="spec">VIN: 1HGBH41JXMN109186</div>
+            <div class="spec">44k mi</div>
+            <div class="spec">Blue • AWD</div>
+          </div>
+          <div style="height:12px"></div>
+          <!-- This is all a dealer needs to add -->
+          <button
+            class="cta-primary payout-button"
+            data-dealer-id="DEMO-001"
+            data-vin="1HGBH41JXMN109186"
+            data-title="2022 Anycar Touring"
+            data-price="32490"
+            data-url="https://dealer.example/vdp/anycar">Checkout with PAY‑OUT</button>
+          <p class="kicker">Above button is powered by <code>widget.js</code>. Click to open the PAY‑OUT checkout overlay.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">© Demo Dealer. For demonstration only.</footer>
+
+  <script src="widget.js"></script>
+</body>
+</html>

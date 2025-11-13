@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>PAY‑OUT • VDP Demo</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div class="name">PAY‑OUT</div>
+    </div>
+    <nav class="row">
+      <span class="badge">This dealer accepts PAY‑OUT</span>
+    </nav>
+  </header>
+  <main class="container vdp">
+    <div class="vdp-grid">
+      <div class="card">
+        <img src="assets/car-placeholder.svg" alt="Vehicle photo">
+      </div>
+      <div class="card">
+        <div class="body">
+          <h1 class="title" id="v-title">2023 Porsche Taycan</h1>
+          <div class="price" id="v-price">$64,990</div>
+          <div class="specs">
+            <div class="spec" id="v-vin">VIN: WP0ZZZ11ZKS123456</div>
+            <div class="spec">17k mi</div>
+            <div class="spec">Sedan • 4D</div>
+            <div class="spec">Grey</div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="notice">Paste any VIN or vehicle URL below to show that PAY‑OUT works anywhere. For the demo we’ll prefill details.</div>
+          <div class="row">
+            <input id="import-input" placeholder="Paste VIN or vehicle URL"/>
+            <button class="cta-ghost" id="import-btn">Pull details</button>
+          </div>
+          <div style="height:12px"></div>
+          <div class="row">
+            <button class="cta-primary payout-launch" id="launch-checkout">Checkout with PAY‑OUT</button>
+            <button class="cta-ghost" id="see-widget">See embed code</button>
+          </div>
+          <p class="kicker">No obligations. Your information is private and encrypted in transit. Demo only — no real credit pulls or payments.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="body">
+        <h2>Why PAY‑OUT?</h2>
+        <ul>
+          <li>Universal checkout: paste a URL or enter a VIN from any dealer or private seller.</li>
+          <li>Finance or cash: route to the seller’s lender network or pay with instant rails.</li>
+          <li>eSign everything; deposits and payouts confirmed in real time.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <div id="payout-overlay" role="dialog" aria-modal="true" aria-label="PAY‑OUT Checkout">
+    <iframe id="payout-frame" src="" title="PAY‑OUT Checkout"></iframe>
+  </div>
+
+  <footer class="footer">© 2025 PAY‑OUT Demo • For demonstration only</footer>
+
+  <script src="widget.js"></script>
+  <script>
+    // Basic import logic for VIN/URL to prefill demo data
+    const input = document.getElementById('import-input');
+    const btn = document.getElementById('import-btn');
+    const title = document.getElementById('v-title');
+    const price = document.getElementById('v-price');
+    const vin = document.getElementById('v-vin');
+
+    btn.addEventListener('click', () => {
+      const v = (input.value||'').trim();
+      if(!v){ alert('Paste a VIN or URL to demo.'); return; }
+      let parsedVin = v.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+      if(parsedVin.length === 17){
+        vin.textContent = 'VIN: ' + parsedVin;
+        title.textContent = 'Vehicle from VIN ' + parsedVin.slice(0,8) + '…';
+        price.textContent = '$' + (62000 + Math.floor(Math.random()*9000)).toLocaleString();
+      }else{
+        // URL case
+        const u = new URL(v, window.location.origin);
+        title.textContent = 'Pulled from ' + u.hostname;
+        price.textContent = '$' + (28000 + Math.floor(Math.random()*30000)).toLocaleString();
+        const faux = '1HGC' + Math.random().toString(36).slice(2,6).toUpperCase() + '9A0' + Math.floor(10000+Math.random()*89999);
+        vin.textContent = 'VIN: ' + faux.slice(0,17);
+      }
+    });
+
+    // Launch checkout
+    const launch = document.getElementById('launch-checkout');
+    launch.addEventListener('click', () => {
+      window.PayoutWidget && window.PayoutWidget.open({
+        vin: document.getElementById('v-vin').textContent.replace('VIN: ','').trim(),
+        title: document.getElementById('v-title').textContent.trim(),
+        price: document.getElementById('v-price').textContent.replace('$','').replace(/,/g,'').trim(),
+        listingUrl: window.location.href
+      });
+    });
+
+    document.getElementById('see-widget').addEventListener('click', () => {
+      window.location.href = 'widget-demo.html';
+    });
+  </script>
+</body>
+</html>
