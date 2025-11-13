@@ -1,6 +1,5 @@
 
 (function(){
-  // Utility
   const qs = (s, r) => (r||document).querySelector(s);
   const qsa = (s, r) => Array.from((r||document).querySelectorAll(s));
   const params = new URLSearchParams(location.search);
@@ -20,11 +19,9 @@
   };
   const money = (n) => '$' + (Math.round(n).toLocaleString());
 
-  // Populate header
   qs('#veh-title').textContent = vehicle.title;
   qs('#veh-price').textContent = money(vehicle.price);
 
-  // Timer (20 min)
   let seconds = 20*60;
   const timerEl = qs('#timer');
   function tick(){
@@ -35,16 +32,11 @@
   }
   setInterval(tick, 1000); tick();
 
-  // Progress interactions
   const stepItems = qsa('.step-item');
   const detailsEls = qsa('.accordion details');
   function setActive(step){
-    stepItems.forEach(i=>{
-      i.classList.toggle('active', i.getAttribute('data-step')==step);
-    });
-    detailsEls.forEach((d,idx)=>{
-      d.open = (idx+1) == step;
-    });
+    stepItems.forEach(i=>{ i.classList.toggle('active', i.getAttribute('data-step')==step); });
+    detailsEls.forEach((d,idx)=>{ d.open = (idx+1) == step; });
   }
   qsa('.next').forEach(btn=>btn.addEventListener('click', (e)=>{
     const next = parseInt(btn.getAttribute('data-next'),10);
@@ -52,16 +44,14 @@
     setActive(next);
     window.scrollTo({top:0, behavior:'smooth'});
   }));
-  stepItems.forEach(i=>i.addEventListener('click', ()=>{
-    setActive(parseInt(i.getAttribute('data-step'),10));
-  }));
+  stepItems.forEach(i=>i.addEventListener('click', ()=> setActive(parseInt(i.getAttribute('data-step'),10))));
 
   function completeStep(n){
     const item = qs('.step-item[data-step="'+n+'"]');
     if(item) item.classList.add('done');
   }
 
-  // Step 2 Trade-in
+  // Trade‑in
   const tradeRadios = qsa('input[name="trade"]');
   const tradeForm = qs('#trade-form');
   tradeRadios.forEach(r=>r.addEventListener('change', ()=>{
@@ -76,9 +66,10 @@
     const est = qs('#trade-estimate');
     est.style.display='block';
     est.innerHTML = '<strong>Estimated trade value:</strong> ' + money(deal.tradein.estValue) + ' (demo)';
+    refreshSummary();
   });
 
-  // Step 3 Pay / finance
+  // Pay / finance
   const payRadios = qsa('input[name="pay"]');
   const financeBox = qs('#finance-box');
   const cashBox = qs('#cash-box');
@@ -93,12 +84,11 @@
   payRadios.forEach(r=>r.addEventListener('change', syncPay));
   syncPay();
 
-  // finance calculator (very rough)
   function updateMonthly(){
     const price = vehicle.price - (deal.tradein.estValue||0);
     const dp = parseInt(qs('#down').value||'0',10);
     const princ = Math.max(0, price - dp);
-    const apr = 0.129 - Math.random()*0.06; // demo range
+    const apr = 0.129 - Math.random()*0.06;
     const months = 72;
     const r = apr/12;
     const pmt = (princ*r) / (1 - Math.pow(1+r, -months));
@@ -106,11 +96,9 @@
   }
   updateMonthly();
   qs('#down').addEventListener('input', updateMonthly);
-  qs('#run-prequal').addEventListener('click', ()=>{
-    qs('#prequal-status').textContent = 'Pre‑qualified! (simulated)';
-  });
+  qs('#run-prequal').addEventListener('click', ()=>{ qs('#prequal-status').textContent = 'Pre‑qualified! (simulated)'; });
 
-  // Step 4 delivery
+  // Delivery
   const delivRadios = qsa('input[name="deliv"]');
   const delivHome = qs('#deliv-home');
   delivRadios.forEach(r=>r.addEventListener('change', ()=>{
@@ -119,7 +107,7 @@
     deal.delivery.type = val;
   }));
 
-  // Step 6 summary
+  // Summary
   function refreshSummary(){
     qs('#sum-veh').textContent = vehicle.title + ' ('+vehicle.vin+')';
     qs('#sum-price').textContent = money(vehicle.price);
@@ -129,22 +117,19 @@
   }
   refreshSummary();
 
-  // Deposit choice
+  // Deposit
   qsa('input[name="dep"]').forEach(r=>r.addEventListener('change', ()=>{
     deal.payment.depositMethod = qs('input[name="dep"]:checked').value;
   }));
-
   qs('#pay-deposit').addEventListener('click', ()=>{
     const dep = deal.payment.depositMethod;
     const payBox = qs('#pay-status');
+    payBox.style.display='block';
     if(dep==='rtp'){
-      payBox.style.display='block';
       payBox.textContent = 'RTP payment simulated: deposit confirmed instantly. You are all set!';
     }else if(dep==='ach'){
-      payBox.style.display='block';
       payBox.textContent = 'ACH debit simulated: deposit initiated (may take 1‑2 days to settle).';
     }else{
-      payBox.style.display='block';
       payBox.textContent = 'Card charge simulated: deposit authorized.';
     }
     completeStep(6);
@@ -157,9 +142,7 @@
     data.consumer.lastName = qs('#lastName').value;
     data.consumer.phone = qs('#phone').value;
     data.consumer.email = qs('#email').value;
-    data.consumer.address = {
-      line1: qs('#addr1').value, city: qs('#city').value, state: qs('#state').value, zip: qs('#zip').value
-    };
+    data.consumer.address = { line1: qs('#addr1').value, city: qs('#city').value, state: qs('#state').value, zip: qs('#zip').value };
     const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -172,7 +155,7 @@
     parent && parent.postMessage('payout:close', '*');
   });
 
-  // Step activation sync when opening details
+  // Sync sidebar active state when opening sections
   qsa('.accordion details').forEach((d,idx)=>{
     d.addEventListener('toggle', ()=>{
       if(d.open){

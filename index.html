@@ -68,7 +68,6 @@
 
   <script src="widget.js"></script>
   <script>
-    // Basic import logic for VIN/URL to prefill demo data
     const input = document.getElementById('import-input');
     const btn = document.getElementById('import-btn');
     const title = document.getElementById('v-title');
@@ -84,18 +83,19 @@
         title.textContent = 'Vehicle from VIN ' + parsedVin.slice(0,8) + '…';
         price.textContent = '$' + (62000 + Math.floor(Math.random()*9000)).toLocaleString();
       }else{
-        // URL case
-        const u = new URL(v, window.location.origin);
-        title.textContent = 'Pulled from ' + u.hostname;
+        try{
+          const u = new URL(v, window.location.origin);
+          title.textContent = 'Pulled from ' + u.hostname;
+        }catch(e){
+          title.textContent = 'Pulled from pasted URL';
+        }
         price.textContent = '$' + (28000 + Math.floor(Math.random()*30000)).toLocaleString();
-        const faux = '1HGC' + Math.random().toString(36).slice(2,6).toUpperCase() + '9A0' + Math.floor(10000+Math.random()*89999);
+        const faux = '1HG' + Math.random().toString(36).slice(2,7).toUpperCase() + '9A0' + Math.floor(10000+Math.random()*89999);
         vin.textContent = 'VIN: ' + faux.slice(0,17);
       }
     });
 
-    // Launch checkout
-    const launch = document.getElementById('launch-checkout');
-    launch.addEventListener('click', () => {
+    document.getElementById('launch-checkout').addEventListener('click', () => {
       window.PayoutWidget && window.PayoutWidget.open({
         vin: document.getElementById('v-vin').textContent.replace('VIN: ','').trim(),
         title: document.getElementById('v-title').textContent.trim(),

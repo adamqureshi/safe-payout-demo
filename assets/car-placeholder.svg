@@ -1,14 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a58ff"/>
-      <stop offset="100%" stop-color="#052a72"/>
-    </linearGradient>
-  </defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a58ff"/><stop offset="100%" stop-color="#052a72"/></linearGradient></defs>
   <rect width="1200" height="675" fill="url(#g)"/>
   <g fill="white" opacity="0.9">
     <text x="50" y="90" font-family="system-ui,Segoe UI,Roboto" font-size="56" font-weight="700">PAY‑OUT VDP Demo</text>
-    <text x="50" y="150" font-family="system-ui,Segoe UI,Roboto" font-size="28" opacity="0.9">Universal checkout for auto</text>
+    <text x="50" y="150" font-family="system-ui,Segoe UI,Roboto" font-size="28">Universal checkout for auto</text>
   </g>
   <g transform="translate(100,300) scale(2.0)" fill="#e9eefc" stroke="#b9c7ff" stroke-width="2">
     <path d="M40 60h220c10 0 20 8 24 18l8 22H24l8-22c4-10 14-18 24-18z"/>

@@ -1,5 +1,5 @@
 
-/* PAY‑OUT demo styles — mobile‑first */
+/* PAY‑OUT demo styles — mobile‑first (v1.1 mobile fix) */
 :root{
   --brand:#0a58ff;
   --brand-700:#0747cc;
@@ -20,7 +20,7 @@ img{max-width:100%;display:block}
 a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 .container{max-width:1100px;margin:0 auto;padding:16px}
-.header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.header{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .brand{display:flex;gap:12px;align-items:center}
 .brand .logo{width:36px;height:36px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-weight:800}
 .brand .name{font-weight:800;letter-spacing:.3px}
@@ -64,7 +64,7 @@ a:hover{text-decoration:underline}
 .checkout-wrap{max-width:1200px;margin:0 auto;padding:12px}
 @media(min-width:1024px){ .checkout-main{display:grid;grid-template-columns:320px 1fr;gap:16px} }
 
-.progress{position:sticky;top:68px}
+.progress{position:sticky;top:calc(68px + env(safe-area-inset-top))}
 .progress h3{margin:8px 0 12px;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .step-list{display:flex;gap:10px;flex-direction:column}
 .step-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:flex;justify-content:space-between;align-items:center}
@@ -80,16 +80,37 @@ a:hover{text-decoration:underline}
 
 .accordion{display:flex;flex-direction:column}
 .accordion details{border-bottom:1px solid var(--line)}
-.accordion summary{list-style:none;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.accordion summary{list-style:none;padding:16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-weight:700;background:#fff}
 .accordion summary::-webkit-details-marker{display:none}
 .accordion .panel{padding:0 16px 20px 16px}
+
+/* Form controls */
 .field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
 label{font-weight:600;color:#111827}
-input,select,textarea{width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfbfb;font-size:15px}
-.radio-row{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
-.radio{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px 12px;border-radius:12px;background:#fff;cursor:pointer}
-.help{font-size:12px;color:var(--muted)}
 
+/* FIX: do not apply text-input styles to radios/checkboxes */
+input:not([type="radio"]):not([type="checkbox"]), select, textarea{
+  width:100%;padding:12px 12px;border:1px solid var(--line);border-radius:12px;background:#fbfbfb;font-size:15px
+}
+input[type="radio"], input[type="checkbox"]{width:auto;height:auto;margin:0;accent-color:var(--brand)}
+
+.radio-row{
+  display:grid;
+  gap:12px;
+  grid-template-columns:1fr; /* single column on small screens */
+}
+@media(min-width:520px){ .radio-row{ grid-template-columns:repeat(2,1fr); } }
+@media(min-width:840px){ .radio-row{ grid-template-columns:repeat(3,1fr); } }
+
+.radio{
+  display:flex;align-items:center;gap:10px;
+  border:1px solid var(--line);padding:12px;border-radius:12px;background:#fff;cursor:pointer;
+  min-height:44px; /* comfortable tap target */
+  line-height:1.2;
+}
+
+/* Helper text and actions */
+.help{font-size:12px;color:var(--muted)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .actions .next{background:var(--brand);color:#fff;border:none;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
 .actions .ghost{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}

@@ -40,7 +40,6 @@
         </div>
 
         <div class="accordion" id="accordion">
-          <!-- Step 1 -->
           <details open id="s1">
             <summary>1) Personal details</summary>
             <div class="panel">
@@ -56,10 +55,7 @@
               <div class="row">
                 <div class="field"><label>City <small class="req">*</small></label><input id="city" placeholder="Austin" required></div>
                 <div class="field"><label>State <small class="req">*</small></label>
-                  <select id="state">
-                    <option value="">State</option>
-                    <option>NY</option><option>CA</option><option>TX</option><option>AZ</option><option>FL</option><option>WA</option><option>IL</option>
-                  </select>
+                  <select id="state"><option value="">State</option><option>NY</option><option>CA</option><option>TX</option><option>AZ</option><option>FL</option><option>WA</option><option>IL</option></select>
                 </div>
                 <div class="field"><label>ZIP <small class="req">*</small></label><input id="zip" placeholder="00000" inputmode="numeric" required></div>
               </div>
@@ -78,13 +74,10 @@
                   </div>
                 </div>
               </div>
-              <div class="sticky-continue">
-                <button class="next" data-next="2">Save & continue</button>
-              </div>
+              <div class="sticky-continue"><button class="next" data-next="2">Save & continue</button></div>
             </div>
           </details>
 
-          <!-- Step 2 -->
           <details id="s2">
             <summary>2) Trade‑in</summary>
             <div class="panel">
@@ -100,13 +93,10 @@
                 <button class="ghost" id="trade-est">Get instant estimate</button>
                 <div id="trade-estimate" class="summary" style="display:none"></div>
               </div>
-              <div class="sticky-continue">
-                <button class="next" data-next="3">Save & continue</button>
-              </div>
+              <div class="sticky-continue"><button class="next" data-next="3">Save & continue</button></div>
             </div>
           </details>
 
-          <!-- Step 3 -->
           <details id="s3">
             <summary>3) Cash or finance</summary>
             <div class="panel">
@@ -121,9 +111,7 @@
                 <div class="line"><span>Down payment</span><span><input id="down" value="2000" style="width:120px"> USD</span></div>
                 <div class="line"><span>Monthly est.</span><span id="monthly">$—/mo</span></div>
                 <div class="kicker">For demo only; no real credit checks.</div>
-                <div class="actions">
-                  <button class="ghost" id="run-prequal">Run simulated pre‑qual</button>
-                </div>
+                <div class="actions"><button class="ghost" id="run-prequal">Run simulated pre‑qual</button></div>
               </div>
               <div id="cash-box" class="summary" style="display:none">
                 <div class="line"><strong>Pay by bank</strong><span>ACH or RTP</span></div>
@@ -131,17 +119,12 @@
                 <div class="kicker">We’ll send instant bank instructions in the next step.</div>
               </div>
               <div id="pre-box" class="summary" style="display:none">
-                <div class="field"><label>Upload pre‑approval letter (PDF or image)</label>
-                  <input type="file" id="preletter" accept="image/*,.pdf">
-                </div>
+                <div class="field"><label>Upload pre‑approval letter (PDF or image)</label><input type="file" id="preletter" accept="image/*,.pdf"></div>
               </div>
-              <div class="sticky-continue">
-                <button class="next" data-next="4">Save & continue</button>
-              </div>
+              <div class="sticky-continue"><button class="next" data-next="4">Save & continue</button></div>
             </div>
           </details>
 
-          <!-- Step 4 -->
           <details id="s4">
             <summary>4) Delivery options</summary>
             <div class="panel">
@@ -152,25 +135,19 @@
               <div id="deliv-home" style="display:none">
                 <div class="field"><label>Delivery address</label><input id="daddr" placeholder="Same as home — edit if needed"></div>
               </div>
-              <div class="sticky-continue">
-                <button class="next" data-next="5">Save & continue</button>
-              </div>
+              <div class="sticky-continue"><button class="next" data-next="5">Save & continue</button></div>
             </div>
           </details>
 
-          <!-- Step 5 -->
           <details id="s5">
             <summary>5) Driver’s license</summary>
             <div class="panel">
               <div class="field"><label>Upload your license</label><input type="file" id="dl" accept="image/*,.pdf"></div>
               <div class="kicker">Used to verify identity and registration details. Demo only.</div>
-              <div class="sticky-continue">
-                <button class="next" data-next="6">Save & continue</button>
-              </div>
+              <div class="sticky-continue"><button class="next" data-next="6">Save & continue</button></div>
             </div>
           </details>
 
-          <!-- Step 6 -->
           <details id="s6">
             <summary>6) Review & pay</summary>
             <div class="panel">
